@@ -1,0 +1,76 @@
+@baseUrl = https://localhost:7000
+# Replace 7000 with the HTTPS port from Properties/launchSettings.json
+# After each login, copy the token from the response and paste it in place of ADMIN_TOKEN / USER_TOKEN.
+
+### 1. Register a normal user (gets the "User" role)
+POST {{baseUrl}}/api/Account/register
+Content-Type: application/json
+
+{
+  "fullName": "Renad",
+  "email": "renad@example.com",
+  "password": "Renad@123"
+}
+
+### 2. Login as the seeded Admin, copy the Token
+POST {{baseUrl}}/api/Account/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "Admin@123"
+}
+
+### 3. Login as the normal user, copy the Token
+POST {{baseUrl}}/api/Account/login
+Content-Type: application/json
+
+{
+  "email": "renad@example.com",
+  "password": "Renad@123"
+}
+
+### 4. Wrong password -> 401
+POST {{baseUrl}}/api/Account/login
+Content-Type: application/json
+
+{
+  "email": "renad@example.com",
+  "password": "WrongPassword1!"
+}
+
+### 5. No token -> 401
+GET {{baseUrl}}/api/Customers
+
+### 6. Who am I (any valid token)
+GET {{baseUrl}}/api/Account/me
+Authorization: Bearer ADMIN_TOKEN
+
+### 7. Token claims (roles and email are read from the JWT)
+GET {{baseUrl}}/api/Demo/secure
+Authorization: Bearer USER_TOKEN
+
+### 8. Admin-only endpoint with a User token -> 403
+GET {{baseUrl}}/api/Demo/admin-only
+Authorization: Bearer USER_TOKEN
+
+### 9. Admin-only endpoint with an Admin token -> 200
+GET {{baseUrl}}/api/Demo/admin-only
+Authorization: Bearer ADMIN_TOKEN
+
+### 10. Delete with a User token -> 403 (Admin only)
+DELETE {{baseUrl}}/api/Customers/1
+Authorization: Bearer USER_TOKEN
+
+### 11. Delete with an Admin token -> 204
+DELETE {{baseUrl}}/api/Customers/1
+Authorization: Bearer ADMIN_TOKEN
+
+### 12. Create a category with a User token -> 403 (Admin only)
+POST {{baseUrl}}/api/Categories
+Content-Type: application/json
+Authorization: Bearer USER_TOKEN
+
+{
+  "name": "Books"
+}
