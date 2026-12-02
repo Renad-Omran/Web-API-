@@ -1,0 +1,5 @@
+[
+  { "CustomerEmail": "ahmed.ali@example.com", "OrderDate": "2026-11-10T00:00:00" },
+  { "CustomerEmail": "sara.mohamed@example.com", "OrderDate": "2026-11-15T00:00:00" },
+  { "CustomerEmail": "ahmed.ali@example.com", "OrderDate": "2026-11-28T00:00:00" }
+]
