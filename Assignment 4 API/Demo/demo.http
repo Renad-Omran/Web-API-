@@ -1,0 +1,38 @@
+@baseUrl = https://localhost:7000
+# Replace 7000 with the HTTPS port from Properties/launchSettings.json
+
+### 1. Paged GET (look at the custom response headers added by the middleware)
+GET {{baseUrl}}/api/Customers?pageNumber=1&pageSize=5
+
+### 2. Search
+GET {{baseUrl}}/api/Customers?searchTerm=ahmed
+
+### 3. Orders filtered by customer and date
+GET {{baseUrl}}/api/Orders?customerId=1&fromDate=2026-11-01&toDate=2026-11-30
+
+### 4. Slow endpoint (ActionTimingFilter)
+GET {{baseUrl}}/api/Demo/slow
+
+### 5. Exception endpoint (ExceptionHandlingFilter / Middleware -> ProblemDetails)
+GET {{baseUrl}}/api/Demo/throw
+
+### 6. CORS preflight from an ALLOWED origin (should return Access-Control-Allow-Origin)
+OPTIONS {{baseUrl}}/api/Customers
+Origin: http://localhost:4200
+Access-Control-Request-Method: GET
+
+### 7. CORS preflight from a NOT allowed origin (no Access-Control-Allow-Origin header)
+OPTIONS {{baseUrl}}/api/Customers
+Origin: http://evil.example.com
+Access-Control-Request-Method: GET
+
+### 8. Real request from an allowed origin
+GET {{baseUrl}}/api/Customers
+Origin: http://localhost:4200
+
+### 9. Endpoint with [DisableCors] (no Access-Control-Allow-Origin even for an allowed origin)
+GET {{baseUrl}}/api/Demo/no-cors
+Origin: http://localhost:4200
+
+### 10. Authorize check (Categories requires a JWT; expect 401 without a token)
+GET {{baseUrl}}/api/Categories/1
